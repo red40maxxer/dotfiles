@@ -1,0 +1,75 @@
+/* Shoalr — Power Profiles Switcher (Catppuccin Mocha) */
+@import "catppuccin-mocha.rasi"
+
+window {
+    transparency:     "real";
+    location:         center;
+    anchor:           center;
+    width:            400px;
+    border:           2px solid;
+    border-radius:    14px;
+    border-color:     @peach;
+    background-color: @base-a;
+    padding:          18px;
+}
+
+mainbox {
+    spacing:  10px;
+    children: [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    padding:          10px 14px;
+    border-radius:    10px;
+    background-color: @surface0;
+    children:         [ "prompt" ];
+}
+
+prompt {
+    text-color: @peach;
+    font:       "JetBrainsMono Nerd Font Bold 11";
+}
+
+message {
+    padding:          8px 12px;
+    border-radius:    8px;
+    background-color: @mantle;
+}
+
+textbox {
+    text-color: @subtext0;
+    font:       "JetBrainsMono Nerd Font 10";
+}
+
+listview {
+    columns:      1;
+    lines:        4;
+    cycle:        true;
+    dynamic:      true;
+    scrollbar:    false;
+    spacing:      6px;
+    fixed-height: false;
+}
+
+element {
+    padding:       10px 14px;
+    border-radius: 10px;
+    cursor:        pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @text;
+}
+
+element selected.normal {
+    background-color: @peach;
+    text-color:       @crust;
+}
+
+element-text {
+    vertical-align:   0.5;
+    background-color: transparent;
+    text-color:       inherit;
+}

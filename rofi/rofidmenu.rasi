@@ -1,0 +1,102 @@
+/* Shoalr — Rofi Application & Window Launcher (Catppuccin Mocha) */
+@import "catppuccin-mocha.rasi"
+
+configuration {
+    modi:                "drun,window,run";
+    show-icons:          true;
+    display-drun:        "󰀻";
+    display-run:         "󰆍";
+    display-window:      "󱂬";
+    drun-display-format: "{name}";
+    window-format:       "{w} · {c} · {t}";
+}
+
+window {
+    transparency:     "real";
+    location:         center;
+    anchor:           center;
+    width:            640px;
+    border:           2px solid;
+    border-radius:    14px;
+    border-color:     @mauve;
+    background-color: @base-a;
+    padding:          18px;
+}
+
+mainbox {
+    spacing:  14px;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    spacing:          12px;
+    padding:          12px 16px;
+    border-radius:    10px;
+    background-color: @surface0;
+    children:         [ "prompt", "entry" ];
+}
+
+prompt {
+    text-color: @mauve;
+    font:       "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    placeholder:       "Search…";
+    placeholder-color: @overlay0;
+    cursor:            text;
+}
+
+listview {
+    columns:      1;
+    lines:        8;
+    cycle:        true;
+    dynamic:      true;
+    scrollbar:    false;
+    layout:       vertical;
+    spacing:      6px;
+    fixed-height: false;
+}
+
+element {
+    spacing:       12px;
+    padding:       10px 14px;
+    border-radius: 10px;
+    cursor:        pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @text;
+}
+
+element selected.normal {
+    background-color: @mauve;
+    text-color:       @crust;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color: @surface0;
+    text-color:       @red;
+}
+
+element selected.urgent {
+    background-color: @red;
+    text-color:       @crust;
+}
+
+element-icon {
+    size:             22px;
+    cursor:           inherit;
+    background-color: transparent;
+}
+
+element-text {
+    highlight:        bold;
+    cursor:           inherit;
+    vertical-align:   0.5;
+    background-color: transparent;
+    text-color:       inherit;
+}

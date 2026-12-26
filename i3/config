@@ -1,0 +1,310 @@
+# Shoalr — i3wm configuration (Catppuccin Mocha + Polybar + Picom)
+
+font pango:JetBrainsMono Nerd Font Medium 10
+
+set $mod Mod4
+
+#####################
+# Layout & Windows  #
+#####################
+
+workspace_layout default
+default_border pixel 2
+default_floating_border pixel 2
+
+gaps inner 10
+gaps outer 4
+
+floating_modifier $mod
+
+#####################
+# Workspaces        #
+#####################
+
+set $ws1  "1:󰆍"
+set $ws2  "2:󰈹"
+set $ws3  "3:󰉋"
+set $ws4  "4:󰇮"
+set $ws5  "5:󰍡"
+set $ws6  "6:󰙯"
+set $ws7  "7:󰎈"
+set $ws8  "8:󰒓"
+set $ws9  "9:󰖟"
+set $ws10 "10:󰍹"
+
+# Switch/iterate between workspaces
+bindsym $mod+Tab workspace next
+bindsym $mod+Shift+Tab workspace prev
+
+# Switch to workspace (number row)
+bindcode $mod+10 workspace number $ws1
+bindcode $mod+11 workspace number $ws2
+bindcode $mod+12 workspace number $ws3
+bindcode $mod+13 workspace number $ws4
+bindcode $mod+14 workspace number $ws5
+bindcode $mod+15 workspace number $ws6
+bindcode $mod+16 workspace number $ws7
+bindcode $mod+17 workspace number $ws8
+bindcode $mod+18 workspace number $ws9
+bindcode $mod+19 workspace number $ws10
+
+# Switch to workspace (numpad)
+bindcode $mod+87 workspace number $ws1
+bindcode $mod+88 workspace number $ws2
+bindcode $mod+89 workspace number $ws3
+bindcode $mod+83 workspace number $ws4
+bindcode $mod+84 workspace number $ws5
+bindcode $mod+85 workspace number $ws6
+bindcode $mod+79 workspace number $ws7
+bindcode $mod+80 workspace number $ws8
+bindcode $mod+81 workspace number $ws9
+bindcode $mod+90 workspace number $ws10
+
+bindcode $mod+Mod2+87 workspace number $ws1
+bindcode $mod+Mod2+88 workspace number $ws2
+bindcode $mod+Mod2+89 workspace number $ws3
+bindcode $mod+Mod2+83 workspace number $ws4
+bindcode $mod+Mod2+84 workspace number $ws5
+bindcode $mod+Mod2+85 workspace number $ws6
+bindcode $mod+Mod2+79 workspace number $ws7
+bindcode $mod+Mod2+80 workspace number $ws8
+bindcode $mod+Mod2+81 workspace number $ws9
+bindcode $mod+Mod2+90 workspace number $ws10
+
+# Move focused container to workspace (number row)
+bindcode $mod+Shift+10 move container to workspace number $ws1
+bindcode $mod+Shift+11 move container to workspace number $ws2
+bindcode $mod+Shift+12 move container to workspace number $ws3
+bindcode $mod+Shift+13 move container to workspace number $ws4
+bindcode $mod+Shift+14 move container to workspace number $ws5
+bindcode $mod+Shift+15 move container to workspace number $ws6
+bindcode $mod+Shift+16 move container to workspace number $ws7
+bindcode $mod+Shift+17 move container to workspace number $ws8
+bindcode $mod+Shift+18 move container to workspace number $ws9
+bindcode $mod+Shift+19 move container to workspace number $ws10
+
+# Move focused container to workspace (numpad)
+bindcode $mod+Shift+Mod2+87 move container to workspace number $ws1
+bindcode $mod+Shift+Mod2+88 move container to workspace number $ws2
+bindcode $mod+Shift+Mod2+89 move container to workspace number $ws3
+bindcode $mod+Shift+Mod2+83 move container to workspace number $ws4
+bindcode $mod+Shift+Mod2+84 move container to workspace number $ws5
+bindcode $mod+Shift+Mod2+85 move container to workspace number $ws6
+bindcode $mod+Shift+Mod2+79 move container to workspace number $ws7
+bindcode $mod+Shift+Mod2+80 move container to workspace number $ws8
+bindcode $mod+Shift+Mod2+81 move container to workspace number $ws9
+bindcode $mod+Shift+Mod2+90 move container to workspace number $ws10
+
+bindcode $mod+Shift+87 move container to workspace number $ws1
+bindcode $mod+Shift+88 move container to workspace number $ws2
+bindcode $mod+Shift+89 move container to workspace number $ws3
+bindcode $mod+Shift+83 move container to workspace number $ws4
+bindcode $mod+Shift+84 move container to workspace number $ws5
+bindcode $mod+Shift+85 move container to workspace number $ws6
+bindcode $mod+Shift+79 move container to workspace number $ws7
+bindcode $mod+Shift+80 move container to workspace number $ws8
+bindcode $mod+Shift+81 move container to workspace number $ws9
+bindcode $mod+Shift+90 move container to workspace number $ws10
+
+# Open new empty workspace
+bindsym $mod+Shift+n exec --no-startup-id ~/.config/i3/scripts/empty_workspace
+
+#####################
+# Resize Mode       #
+#####################
+
+mode "resize" {
+        bindsym h resize shrink width 10 px or 10 ppt
+        bindsym j resize grow height 10 px or 10 ppt
+        bindsym k resize shrink height 10 px or 10 ppt
+        bindsym l resize grow width 10 px or 10 ppt
+
+        bindsym Left  resize shrink width 10 px or 10 ppt
+        bindsym Down  resize grow height 10 px or 10 ppt
+        bindsym Up    resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+#####################
+# Core Keybindings  #
+#####################
+
+# Terminal (Kitty primary, xfce4-terminal fallback & Shift+Return)
+bindsym $mod+Return exec --no-startup-id sh -c 'command -v kitty >/dev/null 2>&1 && exec kitty || exec xfce4-terminal'
+bindsym $mod+Shift+Return exec --no-startup-id xfce4-terminal
+
+# Kill focused window
+bindsym $mod+q kill
+
+# Power & session controls
+bindsym $mod+Shift+e exec --no-startup-id ~/.config/i3/scripts/powermenu
+bindsym $mod+l exec --no-startup-id ~/.config/i3/scripts/blur-lock
+exec --no-startup-id xss-lock -l ~/.config/i3/scripts/blur-lock
+
+# Reload / restart i3
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+# Keyhint cheat-sheet
+bindsym F1 exec --no-startup-id ~/.config/i3/scripts/keyhint-2
+
+# Focus movement
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+b focus up
+bindsym $mod+o focus right
+
+bindsym $mod+Left  focus left
+bindsym $mod+Down  focus down
+bindsym $mod+Up    focus up
+bindsym $mod+Right focus right
+
+# Move focused window
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+b move up
+bindsym $mod+Shift+o move right
+
+bindsym $mod+Shift+Left  move left
+bindsym $mod+Shift+Down  move down
+bindsym $mod+Shift+Up    move up
+bindsym $mod+Shift+Right move right
+
+# Splits & layouts
+bindsym $mod+h split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+g layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+# Rofi app launcher & window switcher
+bindsym $mod+d exec --no-startup-id rofi -modi drun -show drun -config ~/.config/rofi/rofidmenu.rasi
+bindsym $mod+t exec --no-startup-id rofi -show window -config ~/.config/rofi/rofidmenu.rasi
+
+# App shortcuts
+bindsym $mod+w exec --no-startup-id /usr/bin/firefox
+bindsym $mod+n exec --no-startup-id /usr/bin/thunar
+
+# Power profiles switcher
+bindsym $mod+Shift+p exec --no-startup-id ~/.config/i3/scripts/power-profiles
+
+# Backlight & multimedia
+bindsym XF86MonBrightnessUp   exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh brightness_up
+bindsym XF86MonBrightnessDown exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh brightness_down
+
+bindsym XF86AudioRaiseVolume      exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh volume_up
+bindsym XF86AudioLowerVolume      exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh volume_down
+bindsym $mod+XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +1%
+bindsym $mod+XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -1%
+bindsym XF86AudioMute             exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh volume_mute
+bindsym XF86AudioMicMute          exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext exec --no-startup-id playerctl next
+bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+
+bindsym $mod+p exec --no-startup-id ~/.config/i3/scripts/audio-device-switch
+
+# Screenshots
+bindsym Print            exec --no-startup-id flameshot gui
+bindsym $mod+Print       exec --no-startup-id scrot -u ~/%Y-%m-%d-%T-screenshot.png && notify-send "Screenshot saved"
+bindsym $mod+Shift+Print exec --no-startup-id scrot -s ~/%Y-%m-%d-%T-screenshot.png && notify-send "Screenshot saved"
+
+#####################
+# Shoalr Agents     #
+#####################
+
+# Next agent session (Claude / Antigravity) that needs you, then back to where you started
+bindsym $mod+u       exec --no-startup-id ~/shoalr/hooks/sessions next
+# Pick an agent session in Rofi
+bindsym $mod+Shift+u exec --no-startup-id ~/shoalr/hooks/sessions pick
+# Toggle hunk diff review for the focused session's repo
+bindsym $mod+i       exec --no-startup-id ~/shoalr/hooks/sessions review
+for_window [window_role="hunk-review"] floating enable, resize set 92 ppt 92 ppt, move position center
+
+# Jump directly to session slot 1..9
+bindsym $mod+F1 exec --no-startup-id ~/shoalr/hooks/sessions go 1
+bindsym $mod+F2 exec --no-startup-id ~/shoalr/hooks/sessions go 2
+bindsym $mod+F3 exec --no-startup-id ~/shoalr/hooks/sessions go 3
+bindsym $mod+F4 exec --no-startup-id ~/shoalr/hooks/sessions go 4
+bindsym $mod+F5 exec --no-startup-id ~/shoalr/hooks/sessions go 5
+bindsym $mod+F6 exec --no-startup-id ~/shoalr/hooks/sessions go 6
+bindsym $mod+F7 exec --no-startup-id ~/shoalr/hooks/sessions go 7
+bindsym $mod+F8 exec --no-startup-id ~/shoalr/hooks/sessions go 8
+bindsym $mod+F9 exec --no-startup-id ~/shoalr/hooks/sessions go 9
+
+#####################
+# Window Rules      #
+#####################
+
+assign [class="(?i)firefox"]    number $ws2
+assign [class="Thunar"]         number $ws3
+assign [class="thunderbird"]    number $ws4
+assign [class="TelegramDesktop"] number $ws5
+
+for_window [class="(?i)firefox"]     focus
+for_window [class="Thunar"]          focus
+for_window [class="Thunderbird"]     focus
+for_window [class="TelegramDesktop"] focus
+
+for_window [class="Yad" instance="yad"]                    floating enable
+for_window [class="Galculator" instance="galculator"]      floating enable
+for_window [class="Blueberry.py" instance="blueberry.py"]  floating enable
+for_window [class="Xsane" instance="xsane"]                floating enable
+for_window [class="Pavucontrol" instance="pavucontrol"]    floating enable
+for_window [class="qt5ct" instance="qt5ct"]                floating enable
+for_window [class="Bluetooth-sendto" instance="bluetooth-sendto"] floating enable
+for_window [class="Pamac-manager"]                         floating enable
+for_window [window_role="About"]                           floating enable
+
+#####################
+# Catppuccin Mocha  #
+#####################
+
+set $crust      #11111b
+set $mantle     #181825
+set $base       #1e1e2e
+set $surface0   #313244
+set $surface1   #45475a
+set $overlay0   #6c7086
+set $subtext0   #a6adc8
+set $text       #cdd6f4
+set $mauve      #cba6f7
+set $sky        #89dceb
+set $red        #f38ba8
+set $peach      #fab387
+
+# class                 border    bground   text       indicator  child_border
+client.focused          $mauve    $mantle   $text      $sky       $mauve
+client.focused_inactive $surface1 $mantle   $subtext0  $surface1  $surface1
+client.unfocused        $surface0 $crust    $overlay0  $surface0  $surface0
+client.urgent           $red      $red      $crust     $peach     $red
+client.placeholder      $surface0 $base     $text      $surface0  $surface0
+client.background       $base
+
+#####################
+# Autostart         #
+#####################
+
+exec_always --no-startup-id $HOME/.config/i3/scripts/import-gsettings
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec --no-startup-id dex --autostart --environment i3
+exec --no-startup-id ~/.screenlayout/monitor.sh
+exec --no-startup-id sleep 1 && feh --bg-fill /usr/share/endeavouros/backgrounds/endeavouros-wallpaper.png
+exec --no-startup-id xset s 480 dpms 600 600 600
+exec --no-startup-id /usr/bin/dunst
+
+# Compositor (rounded corners, dual_kawase blur, shadows, smooth animations)
+exec_always --no-startup-id sh -c 'killall -q picom; command -v picom >/dev/null 2>&1 && picom --config ~/.config/picom/picom.conf -b'
+
+# Floating Catppuccin Mocha Polybar
+exec_always --no-startup-id ~/.config/polybar/launch.sh

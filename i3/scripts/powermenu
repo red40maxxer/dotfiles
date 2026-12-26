@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Shoalr — Rofi Power Menu (Catppuccin Mocha + Nerd Font icons)
+
+ROFI_THEME="${HOME}/.config/rofi/powermenu.rasi"
+LOCK_SCRIPTS=("${HOME}/.config/i3/scripts/blur-lock" "i3lock")
+
+find_lock_script() {
+    for script in "${LOCK_SCRIPTS[@]}"; do
+        if [[ "$script" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            if command -v "$script" >/dev/null 2>&1; then
+                echo "$script"
+                return 0
+            fi
+        elif [[ -x "$script" ]]; then
+            echo "$script"
+            return 0
+        fi
+    done
+    return 1
+}
+
+cancel="󰜺  Cancel"
+lock="󰌾  Lock"
+logout="󰍃  Logout"
+reboot="󰜉  Reboot"
+shutdown="⏻  Shutdown"
+suspend="󰤄  Suspend"
+hibernate="󰒲  Hibernate"
+
+if lockcmd="$(find_lock_script)"; then
+    options="$lock\n$suspend\n$logout\n$reboot\n$shutdown\n$hibernate\n$cancel"
+else
+    options="$suspend\n$logout\n$reboot\n$shutdown\n$hibernate\n$cancel"
+fi
+
+chosen="$(echo -e "$options" | rofi -dmenu -i -p "⏻ Power" -theme "$ROFI_THEME")"
+
+case "$chosen" in
+    "$lock")      "$lockcmd" ;;
+    "$cancel"|"") exit 0 ;;
+    "$logout")    i3-msg exit ;;
+    "$reboot")    systemctl reboot ;;
+    "$shutdown")  systemctl poweroff ;;
+    "$suspend")   systemctl suspend ;;
+    "$hibernate") systemctl hibernate ;;
+esac

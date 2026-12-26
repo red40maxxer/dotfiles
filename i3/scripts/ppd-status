@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# power-profiles-daemon status for Polybar (--icon) or i3blocks
+
+current_profile=$(/usr/bin/powerprofilesctl get 2>/dev/null || echo "balanced")
+
+if [[ "${1:-}" == "--icon" ]]; then
+    case "$current_profile" in
+        performance) echo "󰓅" ;;
+        balanced)    echo "󰾅" ;;
+        power-saver) echo "󰾆" ;;
+        *)           echo "󰾅" ;;
+    esac
+else
+    case "$current_profile" in
+        performance) echo "Performance" ;;
+        balanced)    echo "Balanced" ;;
+        power-saver) echo "Power saver" ;;
+        *)           echo "$current_profile" ;;
+    esac
+fi

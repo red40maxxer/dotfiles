@@ -1,0 +1,71 @@
+/* Shoalr — Keybindings Cheat-Sheet (Catppuccin Mocha) */
+@import "catppuccin-mocha.rasi"
+
+window {
+    transparency:     "real";
+    location:         center;
+    anchor:           center;
+    width:            820px;
+    border:           2px solid;
+    border-radius:    14px;
+    border-color:     @blue;
+    background-color: @base-a;
+    padding:          18px;
+}
+
+mainbox {
+    spacing:  12px;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    spacing:          12px;
+    padding:          10px 14px;
+    border-radius:    10px;
+    background-color: @surface0;
+    children:         [ "prompt", "entry" ];
+}
+
+prompt {
+    text-color: @blue;
+    font:       "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    placeholder:       "Search keybindings…";
+    placeholder-color: @overlay0;
+}
+
+listview {
+    columns:      1;
+    lines:        16;
+    cycle:        true;
+    dynamic:      true;
+    scrollbar:    false;
+    spacing:      4px;
+    fixed-height: false;
+}
+
+element {
+    padding:       8px 12px;
+    border-radius: 8px;
+    cursor:        pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @text;
+}
+
+element selected.normal {
+    background-color: @surface1;
+    text-color:       @blue;
+}
+
+element-text {
+    font:             "JetBrainsMono Nerd Font 10";
+    vertical-align:   0.5;
+    background-color: transparent;
+    text-color:       inherit;
+}
